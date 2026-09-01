@@ -1,0 +1,99 @@
+{
+  "region": "kr",
+  "model_file": "xgb_reg_UNIFIED_KR300_fold1.json",
+  "ensemble_models": [
+    "xgb_reg_UNIFIED_KR300_fold1.json",
+    "xgb_reg_UNIFIED_KR300_fold2.json",
+    "xgb_reg_UNIFIED_KR300_fold3.json",
+    "xgb_reg_UNIFIED_KR300_fold4.json",
+    "xgb_reg_UNIFIED_KR300_fold5.json"
+  ],
+  "feature_names": [
+    "fund_altman_z_z",
+    "fund_debt_to_equity_z",
+    "fund_pb_z",
+    "fund_pe_z",
+    "fund_roe_z",
+    "macro_dxy_ret_scaled",
+    "macro_fed_rate_scaled",
+    "macro_t10y2y_z",
+    "macro_vix_scaled",
+    "portfolio_balance_ratio",
+    "portfolio_position",
+    "tech_atr_ratio",
+    "tech_bollinger_pctb",
+    "tech_macd_hist",
+    "tech_momentum_20",
+    "tech_momentum_5",
+    "tech_rsi",
+    "tech_sma_gap_20_60",
+    "tech_sma_gap_5_20",
+    "tech_sma_gap_60_120",
+    "tech_volume_z"
+  ],
+  "horizon_days": 10,
+  "target_kind": "beta_adjusted_excess_return_10d",
+  "benchmark_symbol": "^KS11",
+  "beta_window_days": 60,
+  "beta_target_tickers": 55,
+  "fallback_target_tickers": [],
+  "fallback_target_ticker_count": 0,
+  "cv_kind": "purged_kfold_time",
+  "cv_purge_trading_days": 10,
+  "cv_embargo_trading_days": 10,
+  "cv_results": [
+    {
+      "fold": 1.0,
+      "mse": 0.0038631968782845,
+      "mae": 0.04381537964379321,
+      "rows_train": 125702.0,
+      "rows_val": 22543.0
+    },
+    {
+      "fold": 2.0,
+      "mse": 0.0038940872396658575,
+      "mae": 0.042322952239540725,
+      "rows_train": 123808.0,
+      "rows_val": 24379.0
+    },
+    {
+      "fold": 3.0,
+      "mse": 0.006524314191663466,
+      "mae": 0.05409870327064089,
+      "rows_train": 122202.0,
+      "rows_val": 25918.0
+    },
+    {
+      "fold": 4.0,
+      "mse": 0.005641380820899761,
+      "mae": 0.0492472690173309,
+      "rows_train": 120632.0,
+      "rows_val": 27436.0
+    },
+    {
+      "fold": 5.0,
+      "mse": 0.0069475475979471285,
+      "mae": 0.056575038454440715,
+      "rows_train": 121487.0,
+      "rows_val": 27128.0
+    }
+  ],
+  "rows_labeled": 149165,
+  "y_mean": 0.0030909683706241953,
+  "y_std": 0.07222213289109652,
+  "oof_file": "xgb_oof_UNIFIED_KR300.csv",
+  "jitter_scope": "tech_macro_only",
+  "jitter_std": 0.02,
+  "brf_params": {
+    "n_estimators": 150,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "subsample": 0.7,
+    "colsample_bytree": 0.7,
+    "num_parallel_tree": 3,
+    "reg_lambda": 1.0,
+    "objective": "reg:squarederror",
+    "random_state": 4342,
+    "n_jobs": 7
+  }
+}

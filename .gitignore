@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+backend/.env
+backend/corp_map_cache.json
+backend/corpCode.xml.zip.cache
+__pycache__
+*.pyc
+.venv
+venv
+*.csv
+*.db
+*.zip
+*.cache
